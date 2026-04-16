@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gather × Madden Media | AI Research Results Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --mars-blue: #003DA5;
+  --mars-red: #C8102E;
+  --teal: #0ABAB5;
+  --deep: #0A1E33;
+  --gold: #F5A623;
+  --coral: #FF6B6B;
+  --violet: #7C5CFC;
+  --surface: #F4F5F7;
+  --card: #FFFFFF;
+  --text: #0F1A2A;
+  --text2: #556377;
+  --border: rgba(15,26,42,0.07);
+  --sh: 0 1px 3px rgba(0,0,0,0.04), 0 4px 24px rgba(0,0,0,0.06);
+  --sh-hover: 0 4px 32px rgba(0,0,0,0.1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--card);-webkit-font-smoothing:antialiased;}
+
+/* ═══ HERO ═══ */
+.hero{
+  min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;
+  background:var(--deep);
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 55% 55% at 75% 25%, rgba(200,16,46,0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 50% at 25% 75%, rgba(10,186,181,0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 30% 30% at 50% 50%, rgba(124,92,252,0.06) 0%, transparent 50%);
+}
+.hero-grid-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size:48px 48px;
+  mask-image:radial-gradient(ellipse 60% 60% at 50% 50%, black 10%, transparent 80%);
+}
+.hero-inner{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:140px 48px 100px;width:100%;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,0.07);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.1);border-radius:100px;
+  padding:7px 18px;font-size:12px;font-weight:600;color:rgba(255,255,255,0.8);
+  letter-spacing:1px;text-transform:uppercase;margin-bottom:28px;
+  animation:fadeUp .7s ease both;
+}
+.hero-badge .dot{width:6px;height:6px;background:var(--teal);border-radius:50%;animation:pulse 2s ease infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.5);}}
+.hero h1{
+  font-family:'Fraunces',serif;font-size:clamp(38px,5.2vw,68px);font-weight:700;
+  line-height:1.08;color:#fff;max-width:800px;margin-bottom:20px;
+  animation:fadeUp .7s ease .1s both;
+}
+.hero h1 em{font-style:italic;color:var(--teal);}
+.hero-sub{font-size:18px;line-height:1.65;color:rgba(255,255,255,0.6);max-width:540px;margin-bottom:44px;animation:fadeUp .7s ease .2s both;}
+.hero-stats{display:flex;gap:44px;animation:fadeUp .7s ease .3s both;}
+.hero-stat .num{font-family:'Fraunces',serif;font-size:34px;font-weight:700;color:#fff;}
+.hero-stat .lbl{font-size:12px;color:rgba(255,255,255,0.45);margin-top:3px;letter-spacing:.3px;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+/* ═══ SECTIONS ═══ */
+section{padding:88px 48px;}
+.container{max-width:1200px;margin:0 auto;}
+.s-label{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);margin-bottom:10px;}
+.s-title{font-family:'Fraunces',serif;font-size:clamp(26px,3.2vw,40px);font-weight:700;line-height:1.15;margin-bottom:12px;}
+.s-desc{font-size:16px;line-height:1.65;color:var(--text2);max-width:600px;margin-bottom:48px;}
+
+/* ═══ STUDY SECTIONS ═══ */
+.study-section{border-bottom:1px solid var(--border);}
+.study-section:nth-child(odd){background:var(--surface);}
+.study-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:36px;}
+.study-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.study-header h2{font-family:'Fraunces',serif;font-size:28px;font-weight:700;line-height:1.2;}
+.study-header .study-tag{font-size:12px;font-weight:600;color:var(--teal);letter-spacing:.5px;margin-top:4px;}
+.study-intro{font-size:15px;line-height:1.7;color:var(--text2);max-width:700px;margin-bottom:40px;}
+
+/* ═══ DATA CARDS & GRIDS ═══ */
+.data-grid{display:grid;gap:24px;}
+.data-grid.g2{grid-template-columns:1fr 1fr;}
+.data-grid.g3{grid-template-columns:1fr 1fr 1fr;}
+.data-grid.g4{grid-template-columns:1fr 1fr 1fr 1fr;}
+
+.card{
+  background:var(--card);border-radius:16px;padding:28px 24px;
+  border:1px solid var(--border);transition:transform .3s, box-shadow .3s;
+}
+.card:hover{transform:translateY(-3px);box-shadow:var(--sh-hover);}
+.card-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text2);opacity:.6;margin-bottom:12px;}
+.card h4{font-size:15px;font-weight:600;margin-bottom:4px;}
+
+/* chart containers */
+.chart-wrap{position:relative;width:100%;aspect-ratio:16/10;}
+.chart-wrap canvas{width:100%!important;height:100%!important;}
+.chart-wrap-sq{position:relative;width:100%;aspect-ratio:1/1;}
+.chart-wrap-sq canvas{width:100%!important;height:100%!important;}
+
+/* KPI row */
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px;}
+.kpi{background:var(--card);border-radius:12px;padding:20px;border:1px solid var(--border);text-align:center;}
+.kpi .val{font-family:'Fraunces',serif;font-size:28px;font-weight:700;}
+.kpi .lbl{font-size:11px;color:var(--text2);margin-top:2px;letter-spacing:.3px;}
+
+/* Verbatim quotes */
+.verbatim-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px;}
+.verbatim{
+  background:var(--card);border-radius:12px;padding:20px 22px;
+  border-left:3px solid var(--teal);border-top:1px solid var(--border);
+  border-right:1px solid var(--border);border-bottom:1px solid var(--border);
+  font-size:14px;line-height:1.6;color:var(--text);font-style:italic;
+}
+.verbatim .v-meta{font-style:normal;font-size:11px;color:var(--text2);margin-top:8px;font-weight:600;}
+
+/* Perceptual map */
+.perceptual-map{
+  position:relative;width:100%;aspect-ratio:1.4/1;
+  background:var(--card);border-radius:16px;border:1px solid var(--border);
+  overflow:hidden;
+}
+.pm-axis-x,.pm-axis-y{position:absolute;background:var(--border);}
+.pm-axis-x{width:80%;height:1px;top:50%;left:10%;}
+.pm-axis-y{width:1px;height:80%;top:10%;left:50%;}
+.pm-label{position:absolute;font-size:10px;font-weight:600;color:var(--text2);letter-spacing:1px;text-transform:uppercase;}
+.pm-label.top{top:6%;left:50%;transform:translateX(-50%);}
+.pm-label.bottom{bottom:6%;left:50%;transform:translateX(-50%);}
+.pm-label.left{left:4%;top:50%;transform:translateY(-50%) rotate(-90deg);}
+.pm-label.right{right:4%;top:50%;transform:translateY(-50%) rotate(90deg);}
+.pm-dot{
+  position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:700;color:#fff;cursor:default;
+  transition:transform .3s;
+}
+.pm-dot:hover{transform:scale(1.15);}
+.pm-dot-label{
+  position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);
+  white-space:nowrap;font-size:10px;font-weight:600;color:var(--text);
+}
+
+/* Occasion heatmap */
+.heatmap-table{width:100%;border-collapse:separate;border-spacing:3px;margin-top:16px;}
+.heatmap-table th{font-size:10px;font-weight:600;color:var(--text2);letter-spacing:.5px;text-transform:uppercase;padding:8px 6px;text-align:center;}
+.heatmap-table th:first-child{text-align:left;}
+.heatmap-table td{text-align:center;padding:10px 6px;border-radius:8px;font-size:12px;font-weight:600;color:#fff;min-width:60px;}
+.heatmap-table td:first-child{text-align:left;color:var(--text);font-weight:500;background:transparent!important;font-size:13px;}
+
+/* Bar list */
+.bar-list{display:flex;flex-direction:column;gap:12px;margin-top:8px;}
+.bar-item{display:flex;align-items:center;gap:12px;}
+.bar-item .bar-label{font-size:13px;font-weight:500;width:140px;flex-shrink:0;text-align:right;}
+.bar-track{flex:1;height:24px;background:var(--surface);border-radius:6px;overflow:hidden;position:relative;}
+.bar-fill{height:100%;border-radius:6px;display:flex;align-items:center;padding-left:8px;font-size:11px;font-weight:700;color:#fff;transition:width 1s ease;}
+
+/* Segment tags */
+.seg-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+.seg-tag{font-size:11px;font-weight:600;padding:5px 14px;border-radius:100px;background:rgba(10,186,181,0.08);color:var(--teal);border:1px solid rgba(10,186,181,0.15);}
+
+/* ═══ ADVANTAGE ═══ */
+.adv-section{background:var(--deep);color:#fff;position:relative;overflow:hidden;}
+.adv-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 50% 50% at 80% 50%, rgba(10,186,181,0.06) 0%, transparent 70%);}
+.adv-section .s-title{color:#fff;}
+.adv-section .s-desc{color:rgba(255,255,255,0.55);}
+.adv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px;position:relative;}
+.adv-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:28px 24px;backdrop-filter:blur(8px);transition:background .3s,border-color .3s;}
+.adv-card:hover{background:rgba(255,255,255,0.07);border-color:rgba(10,186,181,0.25);}
+.adv-card .adv-n{font-family:'Fraunces',serif;font-size:28px;font-weight:700;color:var(--teal);margin-bottom:10px;}
+.adv-card h4{font-size:15px;font-weight:600;margin-bottom:6px;}
+.adv-card p{font-size:13px;line-height:1.6;color:rgba(255,255,255,0.5);}
+
+/* ═══ CTA ═══ */
+.cta{text-align:center;padding:88px 48px;background:var(--surface);}
+.cta .s-title{max-width:550px;margin:0 auto 12px;}
+.cta .s-desc{max-width:440px;margin:0 auto 36px;}
+.cta-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--mars-blue),var(--teal));
+  color:#fff;font-size:15px;font-weight:600;padding:14px 32px;
+  border-radius:100px;text-decoration:none;border:none;cursor:pointer;
+  font-family:inherit;transition:transform .3s,box-shadow .3s;
+}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,61,165,0.25);}
+.cta-btn svg{width:16px;height:16px;}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:900px){
+  section{padding:64px 20px;}
+  .hero-inner{padding:100px 20px 60px;}
+  .data-grid.g2,.data-grid.g3,.data-grid.g4{grid-template-columns:1fr;}
+  .kpi-row{grid-template-columns:1fr 1fr;}
+  .verbatim-grid{grid-template-columns:1fr;}
+  .adv-grid{grid-template-columns:1fr;}
+  .hero-stats{flex-wrap:wrap;gap:28px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="dot"></span> Madden Media Strategy Team · Research Preview</div>
+    <h1>What <em>real traveler insights</em> look like from Gather</h1>
+    <p class="hero-sub">These are synthetic results generated to preview the kind of insight, depth, and deliverables Gather produces for destination marketing — understanding traveler motivations, campaign resonance, and destination perception at a depth surveys can't reach. All within 7 days.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">5 studies</div><div class="lbl">Scoped for Madden Media</div></div>
+      <div class="hero-stat"><div class="num">n=300–500</div><div class="lbl">Per study</div></div>
+      <div class="hero-stat"><div class="num">7 days</div><div class="lbl">Kick-off to delivery</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 1: CAMPAIGN CONCEPT TESTING
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section" style="background:var(--surface);">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(0,61,165,0.08);">🧪</div>
+      <div>
+        <h2>Campaign Concept Testing</h2>
+        <div class="study-tag">Creative & Messaging Validation · n=347 · 4 Campaign Concepts Tested</div>
+      </div>
+    </div>
+    <p class="study-intro">Four destination campaign concepts were evaluated for a DMO client via conversational concept test. Respondents — recent leisure travelers from key origin markets — engaged in adaptive dialogue probing emotional resonance, trip-planning intent, message clarity, and competitive differentiation against campaigns from Visit California, Discover Puerto Rico, and Travel Oregon.</p>
+
+    <!-- KPIs -->
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">76%</div><div class="lbl">Top Concept Appeal</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">4.3/5</div><div class="lbl">Avg. Trip Intent Score</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">58%</div><div class="lbl">Would Visit Within 12mo</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">3,184</div><div class="lbl">Verbatim Responses</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">Campaign Concept Scorecard</div>
+        <div class="chart-wrap"><canvas id="c1_concept"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Trip Intent Distribution by Concept</div>
+        <div class="chart-wrap"><canvas id="c1_intent"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Barrier Analysis -->
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Top Barriers to Destination Consideration (% of Respondents Citing)</div>
+      <div class="bar-list">
+        <div class="bar-item"><span class="bar-label">Too far / logistics</span><div class="bar-track"><div class="bar-fill" style="width:43%;background:var(--mars-red);">43%</div></div></div>
+        <div class="bar-item"><span class="bar-label">Unclear what to do</span><div class="bar-track"><div class="bar-fill" style="width:37%;background:var(--coral);">37%</div></div></div>
+        <div class="bar-item"><span class="bar-label">Budget concerns</span><div class="bar-track"><div class="bar-fill" style="width:31%;background:var(--gold);">31%</div></div></div>
+        <div class="bar-item"><span class="bar-label">Seen it, done it</span><div class="bar-track"><div class="bar-fill" style="width:24%;background:var(--teal);">24%</div></div></div>
+        <div class="bar-item"><span class="bar-label">Not for people like me</span><div class="bar-track"><div class="bar-fill" style="width:18%;background:var(--violet);">18%</div></div></div>
+      </div>
+    </div>
+
+    <!-- Verbatims -->
+    <div class="verbatim-grid">
+      <div class="verbatim">"The 'Feel It Here' concept hit something real. I don't need another ad showing a sunset — I need to feel like that place will actually change my mood for a week."<div class="v-meta">— Female, 34, Concept A, Denver DMA</div></div>
+      <div class="verbatim">"Concept C felt like every other tourism ad I've ever scrolled past. Beautiful drone shots, generic voiceover. Nothing told me why THIS place vs. anywhere else."<div class="v-meta">— Male, 41, Concept C, Dallas DMA</div></div>
+      <div class="verbatim">"I actually opened a new tab and started looking up flights. That hasn't happened from a tourism ad in years. The local storytelling angle made it feel personal."<div class="v-meta">— Female, 28, Concept A, Chicago DMA</div></div>
+      <div class="verbatim">"Show me a real family doing something I could actually afford. Concept D looked aspirational but also like it would cost $8,000 for a long weekend."<div class="v-meta">— Male, 37, Concept D, Phoenix DMA</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 2: DESTINATION BRAND SENTIMENT
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(200,16,46,0.08);">💬</div>
+      <div>
+        <h2>Destination Brand Sentiment Tracker</h2>
+        <div class="study-tag">Cross-Destination Perception & Equity · n=487 · 8 Destinations Tracked</div>
+      </div>
+    </div>
+    <p class="study-intro">Travelers described their emotional relationship with destinations served by Madden Media and key competitive destinations through projective exercises, spontaneous word association, and travel trade-off scenarios. Sentiment was scored and themed at the response level to reveal where each destination truly lives in the traveler's imagination.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--teal);">+47</div><div class="lbl">Idaho Net Sentiment</div></div>
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">+39</div><div class="lbl">Jacksonville Net Sentiment</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">+52</div><div class="lbl">Port Aransas Net Sentiment</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">3.4×</div><div class="lbl">Richer vs. Survey Data</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <!-- Perceptual Map -->
+      <div class="card">
+        <div class="card-label">Perceptual Map — Destination Portfolio</div>
+        <div class="perceptual-map" id="percMap">
+          <div class="pm-axis-x"></div>
+          <div class="pm-axis-y"></div>
+          <div class="pm-label top">Premium</div>
+          <div class="pm-label bottom">Budget-Friendly</div>
+          <div class="pm-label left">Relaxation</div>
+          <div class="pm-label right">Adventure</div>
+        </div>
+      </div>
+      <!-- Emotional Territory -->
+      <div class="card">
+        <div class="card-label">Emotional Territory Ownership</div>
+        <div class="chart-wrap"><canvas id="c2_radar"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Sentiment Trend -->
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Destination Sentiment Trend — Quarterly Shift (Indexed to Q1 2025 = 100)</div>
+      <div class="chart-wrap"><canvas id="c2_trend"></canvas></div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"Idaho isn't on most people's radar but when someone actually goes, they come back evangelical about it. It's the best-kept secret in the West."<div class="v-meta">— Male, 36, Spontaneous Association</div></div>
+      <div class="verbatim">"Jacksonville surprised me. I had this assumption it was just a Florida city you drive through. But the food scene, the beaches — it's the anti-Orlando in the best way."<div class="v-meta">— Female, 31, Brand Personification</div></div>
+      <div class="verbatim">"Port Aransas is where I feel like a Texan. It's not fancy, it's not trying to be Cabo. It's tacos and fishing and falling asleep to waves. That's the whole pitch."<div class="v-meta">— Male, 44, Projective Exercise</div></div>
+      <div class="verbatim">"When I compare Idaho to Colorado, Colorado feels crowded and expensive now. Idaho gives me what Colorado used to feel like 15 years ago."<div class="v-meta">— Female, 29, Competitive Trade-off</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 3: TRAVEL OCCASION & TRIP-TYPE MAPPING
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section" style="background:var(--surface);">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(245,166,35,0.08);">🗺️</div>
+      <div>
+        <h2>Travel Occasion & Trip-Type Mapping</h2>
+        <div class="study-tag">Demand Space Discovery · n=412 · 1,389 Trip Occasions Captured</div>
+      </div>
+    </div>
+    <p class="study-intro">Respondents walked through their most recent trip planning decisions in dialogue form. Our AI moderator probed on emotional triggers, alternatives considered, booking behavior, and satisfaction — surfacing 12 distinct travel demand spaces, including 3 emergent trip-types not present in standard DMO segmentation frameworks.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--gold);">12</div><div class="lbl">Demand Spaces Identified</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">3 new</div><div class="lbl">Emergent Trip-Types</div></div>
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">$215M</div><div class="lbl">Est. Whitespace Value</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">1,389</div><div class="lbl">Trip Moments Captured</div></div>
+    </div>
+
+    <!-- Heatmap -->
+    <div class="card">
+      <div class="card-label">Trip Planning Trigger Heatmap — Motivation × Season</div>
+      <table class="heatmap-table" id="heatmap"></table>
+    </div>
+
+    <!-- Demand Space Chart + Whitespace -->
+    <div class="data-grid g2" style="margin-top:24px;">
+      <div class="card">
+        <div class="card-label">Top Travel Demand Spaces by Frequency</div>
+        <div class="chart-wrap"><canvas id="c3_demand"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Whitespace Opportunities</div>
+        <div style="margin-top:8px;">
+          <div style="background:rgba(245,166,35,0.08);border:1px solid rgba(245,166,35,0.2);border-radius:12px;padding:16px 18px;margin-bottom:12px;">
+            <h4 style="font-size:14px;font-weight:700;color:var(--gold);margin-bottom:4px;">🔥 "Reset Retreat"</h4>
+            <p style="font-size:13px;line-height:1.55;color:var(--text2);">Solo or couples mid-week 2–3 night trips driven by burnout. Travelers want digital detox, nature immersion, and zero-planning experiences. Currently underserved by DMO messaging that defaults to weekend/family framing. <strong>Est. $82M opportunity.</strong></p>
+          </div>
+          <div style="background:rgba(10,186,181,0.06);border:1px solid rgba(10,186,181,0.15);border-radius:12px;padding:16px 18px;margin-bottom:12px;">
+            <h4 style="font-size:14px;font-weight:700;color:var(--teal);margin-bottom:4px;">⚡ "Micro-Adventure Stacking"</h4>
+            <p style="font-size:13px;line-height:1.55;color:var(--text2);">Travelers combining 3+ short, intense experiences into a single trip. Not relaxation — accomplishment. Hiking, then food tours, then live music. Idaho and Jacksonville both have strong permission here. <strong>Est. $68M incremental.</strong></p>
+          </div>
+          <div style="background:rgba(124,92,252,0.06);border:1px solid rgba(124,92,252,0.15);border-radius:12px;padding:16px 18px;">
+            <h4 style="font-size:14px;font-weight:700;color:var(--violet);margin-bottom:4px;">🎭 "Culture Grazing"</h4>
+            <p style="font-size:13px;line-height:1.55;color:var(--text2);">Travelers seeking authentic local culture without structured tours. Farmers markets, street art, local dive bars, community events. Strong appeal in 25–40 demo, currently unaddressed in most destination media plans. <strong>Est. $65M opportunity.</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"I don't plan vacations anymore, I plan escapes. Three nights somewhere quiet where I don't check Slack once. That's my new luxury."<div class="v-meta">— Female, 33, Reset Retreat Occasion</div></div>
+      <div class="verbatim">"Last trip we did whitewater rafting in the morning, a brewery tour at lunch, and found this incredible hole-in-the-wall BBQ place. It was 14 hours of living. That's what I want more of."<div class="v-meta">— Male, 28, Micro-Adventure Stacking</div></div>
+      <div class="verbatim">"I asked the locals where THEY eat, not where the tourists eat. That one restaurant recommendation changed my whole perception of the city."<div class="v-meta">— Female, 39, Culture Grazing</div></div>
+      <div class="verbatim">"Tourism ads always show couples on a beach at sunset. What about me and my friends who just want to rent a cabin and do absolutely nothing for 48 hours?"<div class="v-meta">— Male, 31, Reset Retreat Occasion</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 4: MILLENNIAL & GEN Z TRAVELER ACQUISITION
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(10,186,181,0.08);">⚡</div>
+      <div>
+        <h2>Millennial & Gen Z Traveler Acquisition</h2>
+        <div class="study-tag">Next-Gen Traveler Preference Architecture · n=356 · Ages 21–38</div>
+      </div>
+    </div>
+    <p class="study-intro">Mobile-first conversational interviews designed to mirror how younger travelers actually communicate. 2.8× higher completion rate than traditional tourism surveys in this demographic. Respondents engaged with destination brand sorts, social media content reactions, and trip-planning scenario simulations to reveal how next-gen travelers discover and choose destinations.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--teal);">91%</div><div class="lbl">Completion Rate</div></div>
+      <div class="kpi"><div class="val" style="color:var(--violet);">17.8 min</div><div class="lbl">Avg. Engagement</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">72%</div><div class="lbl">Discover via Social</div></div>
+      <div class="kpi"><div class="val" style="color:var(--mars-red);">53%</div><div class="lbl">Values-Driven Booking</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">Destination Discovery Channels — Under 38</div>
+        <div class="chart-wrap"><canvas id="c4_discovery"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Travel Value Resonance — Importance vs. DMO Messaging Fit</div>
+        <div class="chart-wrap"><canvas id="c4_values"></canvas></div>
+      </div>
+    </div>
+
+    <div class="data-grid g2" style="margin-top:24px;">
+      <div class="card">
+        <div class="card-label">Destination Affinity Index — Madden Portfolio (Under 38)</div>
+        <div class="bar-list" style="margin-top:0;">
+          <div class="bar-item"><span class="bar-label">Port Aransas</span><div class="bar-track"><div class="bar-fill" style="width:79%;background:var(--teal);">79</div></div></div>
+          <div class="bar-item"><span class="bar-label">Idaho</span><div class="bar-track"><div class="bar-fill" style="width:74%;background:var(--teal);">74</div></div></div>
+          <div class="bar-item"><span class="bar-label">Jacksonville</span><div class="bar-track"><div class="bar-fill" style="width:68%;background:var(--mars-blue);">68</div></div></div>
+          <div class="bar-item"><span class="bar-label">Tucson</span><div class="bar-track"><div class="bar-fill" style="width:61%;background:var(--mars-blue);">61</div></div></div>
+          <div class="bar-item"><span class="bar-label">Greater Palm Springs</span><div class="bar-track"><div class="bar-fill" style="width:57%;background:var(--text2);">57</div></div></div>
+          <div class="bar-item"><span class="bar-label">Branson</span><div class="bar-track"><div class="bar-fill" style="width:34%;background:var(--text2);">34</div></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label">What Next-Gen Travelers Say About DMO Marketing</div>
+        <div class="seg-row" style="margin-top:0;margin-bottom:16px;">
+          <span class="seg-tag">Authentic Stories</span>
+          <span class="seg-tag">Local Voices</span>
+          <span class="seg-tag">Shareable Moments</span>
+          <span class="seg-tag" style="background:rgba(200,16,46,0.08);color:var(--mars-red);border-color:rgba(200,16,46,0.15);">Generic Drone Shots</span>
+          <span class="seg-tag" style="background:rgba(200,16,46,0.08);color:var(--mars-red);border-color:rgba(200,16,46,0.15);">Boomer Vibes</span>
+        </div>
+        <div class="verbatim" style="margin-bottom:10px;">"If a tourism ad looks like a stock photo, my brain literally skips it. Show me a real person doing something weird and specific — that's when I stop scrolling."<div class="v-meta">— Female, 26, TikTok-first traveler</div></div>
+        <div class="verbatim">"I planned my entire Idaho trip from a single TikTok of someone jumping into a hot spring at sunrise. One video. $1,200 trip booked that night."<div class="v-meta">— Male, 24, Instagram & TikTok discovery</div></div>
+      </div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"I actively avoid destinations that feel over-touristed. If your ad shows a crowded boardwalk, I assume it's Myrtle Beach and I keep scrolling."<div class="v-meta">— Female, 29, Denver DMA</div></div>
+      <div class="verbatim">"Port Aransas showed up in my feed as this chill, unpretentious beach town. That's exactly my vibe. I don't need Cancún — I need cold beer and a fishing pier."<div class="v-meta">— Male, 32, Austin DMA</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 5: DESTINATION STEWARDSHIP & REPRESENTATIVE STORYTELLING
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section" style="background:var(--surface);">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(124,92,252,0.08);">🌿</div>
+      <div>
+        <h2>Destination Stewardship & Inclusive Storytelling</h2>
+        <div class="study-tag">Traveler Expectations for Sustainable & Representative Tourism · n=428 · 4 Traveler Archetypes Identified</div>
+      </div>
+    </div>
+    <p class="study-intro">Travelers engaged in 20+ minute conversations about how sustainability, community impact, and representative storytelling affect their destination choice and brand trust. This study directly informs Madden Media's Destination Stewardship and Collective Impact frameworks — measuring whether travelers notice, care about, and act on responsible tourism messaging.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--violet);">4</div><div class="lbl">Traveler Archetypes</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">21 min</div><div class="lbl">Avg. Conversation</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">67%</div><div class="lbl">Say Stewardship Matters</div></div>
+      <div class="kpi"><div class="val" style="color:var(--mars-red);">38%</div><div class="lbl">Changed Destination for It</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">Stewardship Value Priority — What Travelers Actually Care About</div>
+        <div class="chart-wrap"><canvas id="c5_trust"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Responsible Traveler Archetypes</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div style="background:rgba(124,92,252,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--violet);margin-bottom:4px;">🌍 Conscious Explorers (31%)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">Actively seek out eco-certifications, local businesses, and community-benefit tourism. Willing to pay 15–20% more for sustainable travel. Respond to authentic stewardship messaging.</p>
+          </div>
+          <div style="background:rgba(10,186,181,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--teal);margin-bottom:4px;">💛 Passive Supporters (34%)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">Care about sustainability but won't sacrifice convenience. Respond well to "effortless good" framing — choosing local restaurants, visiting during off-peak. Largest and most movable segment.</p>
+          </div>
+          <div style="background:rgba(245,166,35,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--gold);margin-bottom:4px;">📸 Story Seekers (21%)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">Drawn to diverse, representative storytelling because it signals authenticity, not because of politics. Want to see real people in real places. Over-index on content featuring local voices and under-represented communities.</p>
+          </div>
+          <div style="background:rgba(200,16,46,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--mars-red);margin-bottom:4px;">🎯 Deal-First Travelers (14%)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">Price and logistics dominate all decisions. Sustainability is noise unless framed as personal benefit (fewer crowds, better local food, unique experiences). Respond only to outcome-based messaging.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Representation Impact -->
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Impact of Representative Storytelling on Destination Consideration — Scatter (Importance vs. Current DMO Delivery)</div>
+      <div class="chart-wrap"><canvas id="c5_scatter"></canvas></div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"When a tourism campaign only shows thin white couples hiking, I mentally cross it off. Not because I'm offended — because I assume there's nothing there for me."<div class="v-meta">— Female, 36, Black traveler, Conscious Explorer</div></div>
+      <div class="verbatim">"I chose Port Aransas over South Padre because their marketing felt like a real community, not a spring break brochure. The local fisherman in the ad? That sealed it."<div class="v-meta">— Male, 42, Passive Supporter</div></div>
+      <div class="verbatim">"I don't need a destination to lecture me about sustainability. Just make it easy to do the right thing — tell me which restaurants are locally owned, where to park so I'm not clogging up a neighborhood."<div class="v-meta">— Female, 31, Passive Supporter</div></div>
+      <div class="verbatim">"The best tourism ad I've ever seen was a 60-second video of a grandma in Idaho teaching her granddaughter to fly-fish. It wasn't selling anything. It was just real. I booked the trip."<div class="v-meta">— Male, 29, Story Seeker</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ADVANTAGE ═══ -->
+<section class="adv-section">
+  <div class="container">
+    <div class="s-label" style="color:var(--teal);">The Gather Advantage</div>
+    <div class="s-title">Why this is different</div>
+    <p class="s-desc">Traditional research forces a trade-off: qualitative depth or quantitative scale. Gather eliminates that trade-off.</p>
+    <div class="adv-grid">
+      <div class="adv-card"><div class="adv-n">7 days</div><h4>Speed to Insight</h4><p>From kick-off to production-ready report. No 6-week timelines.</p></div>
+      <div class="adv-card"><div class="adv-n">10×</div><h4>Signal Density</h4><p>15–20 min adaptive dialogue per respondent. Qual depth at quant scale.</p></div>
+      <div class="adv-card"><div class="adv-n">n=300+</div><h4>Stat Confidence</h4><p>Segment-level findings with quantified theme frequencies.</p></div>
+      <div class="adv-card"><div class="adv-n">AI</div><h4>Adaptive Moderation</h4><p>Every follow-up is tailored. No two conversations are the same.</p></div>
+      <div class="adv-card"><div class="adv-n">📱</div><h4>Mobile-Native</h4><p>2–3× completion rates. Respondents engage on their own time.</p></div>
+      <div class="adv-card"><div class="adv-n">📊</div><h4>Ready to Present</h4><p>Interactive dashboards. No reformatting. Walk straight into the boardroom.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta">
+  <div class="container">
+    <div class="s-label">Next Steps</div>
+    <div class="s-title">Let's scope a pilot study for Madden Media</div>
+    <p class="s-desc">We recommend starting with a campaign concept test or destination sentiment tracker for one DMO client — then expanding the model across your portfolio.</p>
+    <a href="mailto:jay@gatherhq.com" class="cta-btn">Let's Talk <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    <p style="font-size:13px;color:var(--text2);margin-top:16px;">Your contact: Jay Flaherty · <a href="mailto:jay@gatherhq.com" style="color:var(--teal);">jay@gatherhq.com</a></p>
+  </div>
+</section>
+
+<script>
+// ═══ CHART.JS DEFAULTS ═══
+Chart.defaults.font.family = "'DM Sans', sans-serif";
+Chart.defaults.font.size = 12;
+Chart.defaults.color = '#556377';
+Chart.defaults.plugins.legend.labels.usePointStyle = true;
+Chart.defaults.plugins.legend.labels.pointStyleWidth = 8;
+Chart.defaults.plugins.legend.labels.padding = 16;
+Chart.defaults.elements.bar.borderRadius = 4;
+
+const COLORS = {
+  blue:'#003DA5', red:'#C8102E', teal:'#0ABAB5', gold:'#F5A623',
+  coral:'#FF6B6B', violet:'#7C5CFC', deep:'#0A1E33', text2:'#556377'
+};
+
+// ═══ STUDY 1: CAMPAIGN CONCEPT TESTING ═══
+new Chart(document.getElementById('c1_concept'), {
+  type: 'bar',
+  data: {
+    labels: ['Concept A\n"Feel It Here"', 'Concept B\n"Off the Map"', 'Concept C\n"Discover More"', 'Concept D\n"Live Like a Local"'],
+    datasets: [
+      {label:'Emotional Resonance', data:[76,63,48,71], backgroundColor:COLORS.blue},
+      {label:'Uniqueness', data:[69,72,35,64], backgroundColor:COLORS.teal},
+      {label:'Trip Intent', data:[73,58,51,62], backgroundColor:COLORS.gold},
+      {label:'Shareability', data:[68,61,39,66], backgroundColor:COLORS.coral},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{beginAtZero:true,max:100,ticks:{callback:v=>v+'%'}},x:{ticks:{font:{size:11}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+new Chart(document.getElementById('c1_intent'), {
+  type: 'bar',
+  data: {
+    labels: ['Definitely visit','Probably visit','Might visit','Probably not','Definitely not'],
+    datasets: [
+      {label:'Concept A', data:[26,41,21,9,3], backgroundColor:COLORS.blue},
+      {label:'Concept B', data:[17,36,28,14,5], backgroundColor:COLORS.teal},
+      {label:'Concept D', data:[19,38,24,13,6], backgroundColor:COLORS.gold},
+    ]
+  },
+  options: {
+    indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    scales:{x:{stacked:false,ticks:{callback:v=>v+'%'}},y:{}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+// ═══ STUDY 2: DESTINATION BRAND SENTIMENT ═══
+// Perceptual Map dots
+const destinations = [
+  {name:"Idaho", x:62, y:38, size:42, color:COLORS.blue},
+  {name:"Port Aransas", x:35, y:58, size:38, color:COLORS.teal},
+  {name:"Jacksonville", x:52, y:48, size:36, color:COLORS.blue},
+  {name:"Tucson", x:58, y:52, size:30, color:COLORS.gold},
+  {name:"Visit California", x:55, y:22, size:44, color:COLORS.coral},
+  {name:"Travel Oregon", x:68, y:30, size:36, color:COLORS.text2},
+  {name:"Colorado", x:72, y:25, size:40, color:COLORS.text2},
+  {name:"Discover PR", x:42, y:28, size:32, color:COLORS.violet},
+];
+const map = document.getElementById('percMap');
+destinations.forEach(b => {
+  const dot = document.createElement('div');
+  dot.className = 'pm-dot';
+  dot.style.cssText = `width:${b.size}px;height:${b.size}px;background:${b.color};left:calc(${b.x}% - ${b.size/2}px);top:calc(${b.y}% - ${b.size/2}px);`;
+  dot.innerHTML = `<span class="pm-dot-label">${b.name}</span>`;
+  map.appendChild(dot);
+});
+
+new Chart(document.getElementById('c2_radar'), {
+  type: 'radar',
+  data: {
+    labels: ['Adventure', 'Relaxation', 'Authenticity', 'Discovery', 'Community', 'Freedom'],
+    datasets: [
+      {label:"Idaho", data:[86,58,79,82,71,88], borderColor:COLORS.blue, backgroundColor:'rgba(0,61,165,0.08)', pointBackgroundColor:COLORS.blue},
+      {label:"Port Aransas", data:[52,87,83,61,78,81], borderColor:COLORS.teal, backgroundColor:'rgba(10,186,181,0.08)', pointBackgroundColor:COLORS.teal},
+      {label:"Jacksonville", data:[64,72,68,74,66,69], borderColor:COLORS.gold, backgroundColor:'rgba(245,166,35,0.08)', pointBackgroundColor:COLORS.gold},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{r:{beginAtZero:true,max:100,ticks:{display:false},grid:{color:'rgba(0,0,0,0.05)'},pointLabels:{font:{size:11,weight:'600'}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+new Chart(document.getElementById('c2_trend'), {
+  type: 'line',
+  data: {
+    labels: ['Q1 2025','Q2 2025','Q3 2025','Q4 2025','Q1 2026'],
+    datasets: [
+      {label:"Idaho", data:[100,104,109,107,113], borderColor:COLORS.blue, backgroundColor:COLORS.blue, tension:0.3, pointRadius:4},
+      {label:"Port Aransas", data:[100,103,108,112,116], borderColor:COLORS.teal, backgroundColor:COLORS.teal, tension:0.3, pointRadius:4},
+      {label:"Jacksonville", data:[100,101,104,106,108], borderColor:COLORS.gold, backgroundColor:COLORS.gold, tension:0.3, pointRadius:4},
+      {label:"Visit California", data:[100,99,97,95,94], borderColor:COLORS.coral, backgroundColor:COLORS.coral, tension:0.3, pointRadius:4},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{min:88,max:120,ticks:{callback:v=>v}},x:{}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+// ═══ STUDY 3: OCCASION HEATMAP ═══
+const heatData = {
+  rows: ['Weekend getaway','Family vacation','Couples retreat','Solo adventure','Friend group trip','Work-from-anywhere','Bucket list pursuit','Spontaneous escape'],
+  cols: ['Winter','Spring','Summer','Fall','Holidays'],
+  vals: [
+    [58,72,81,74,48],
+    [32,65,88,52,42],
+    [62,68,55,71,78],
+    [44,58,72,67,28],
+    [22,48,76,54,38],
+    [68,62,58,64,35],
+    [38,55,64,58,22],
+    [42,52,68,61,72],
+  ]
+};
+const ht = document.getElementById('heatmap');
+let thead = '<tr><th></th>';
+heatData.cols.forEach(c => thead += `<th>${c}</th>`);
+thead += '</tr>';
+let tbody = '';
+heatData.rows.forEach((r,i) => {
+  tbody += `<tr><td>${r}</td>`;
+  heatData.vals[i].forEach(v => {
+    const alpha = Math.max(0.15, v/100);
+    const bg = v > 65 ? `rgba(200,16,46,${alpha})` : v > 40 ? `rgba(245,166,35,${alpha})` : `rgba(10,186,181,${alpha})`;
+    tbody += `<td style="background:${bg};">${v}</td>`;
+  });
+  tbody += '</tr>';
+});
+ht.innerHTML = thead + tbody;
+
+new Chart(document.getElementById('c3_demand'), {
+  type: 'bar',
+  data: {
+    labels: ['Weekend\nGetaway','Family\nVacation','Couples\nRetreat','Solo\nAdventure','Friend Group\nTrip','Work-from-\nAnywhere','Bucket List\nPursuit','Spontaneous\nEscape'],
+    datasets: [{
+      data: [81,76,71,67,62,58,55,48],
+      backgroundColor: [COLORS.blue, COLORS.red, COLORS.teal, COLORS.violet, COLORS.gold, COLORS.coral, '#8B9DAF', '#8B9DAF'],
+    }]
+  },
+  options: {
+    indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    scales:{x:{beginAtZero:true,ticks:{callback:v=>v+'%'}},y:{ticks:{font:{size:11}}}},
+    plugins:{legend:{display:false}}
+  }
+});
+
+// ═══ STUDY 4: MILLENNIAL & GEN Z ═══
+new Chart(document.getElementById('c4_discovery'), {
+  type: 'doughnut',
+  data: {
+    labels: ['TikTok','Instagram','Friend/Word-of-mouth','Google Search','YouTube','Travel Blogs','DMO Website','Other'],
+    datasets: [{
+      data: [31,22,18,11,8,5,3,2],
+      backgroundColor: [COLORS.deep, COLORS.coral, COLORS.teal, COLORS.gold, COLORS.red, COLORS.violet, COLORS.blue, '#ccc'],
+      borderWidth: 2, borderColor: '#fff',
+    }]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    cutout:'55%',
+    plugins:{legend:{position:'bottom',labels:{font:{size:11}}}}
+  }
+});
+
+new Chart(document.getElementById('c4_values'), {
+  type: 'bar',
+  data: {
+    labels: ['Authenticity','Local Food','Off-beaten-path','Sustainability','Affordability','Instagram-worthy','Nightlife'],
+    datasets: [
+      {label:'Importance to Traveler', data:[84,78,73,67,63,58,41], backgroundColor:COLORS.teal},
+      {label:'Current DMO Messaging Fit', data:[52,44,48,31,55,72,38], backgroundColor:COLORS.blue},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{beginAtZero:true,max:100},x:{ticks:{font:{size:10}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+// ═══ STUDY 5: DESTINATION STEWARDSHIP ═══
+new Chart(document.getElementById('c5_trust'), {
+  type: 'bar',
+  data: {
+    labels: ["Supporting local\nbusinesses","Protecting natural\nenvironments","Representing diverse\ncommunities","Reducing\novertourism","Carbon-conscious\ntravel options","Community benefit\ntransparency","Indigenous story\ninclusion","Accessible\ntravel options"],
+    datasets: [{
+      label:'Importance Index',
+      data: [83,79,74,71,62,58,56,52],
+      backgroundColor: [COLORS.teal, COLORS.blue, COLORS.violet, COLORS.gold, COLORS.text2, COLORS.text2, COLORS.text2, COLORS.text2],
+    }]
+  },
+  options: {
+    indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    scales:{x:{beginAtZero:true,max:100},y:{ticks:{font:{size:11}}}},
+    plugins:{legend:{display:false}}
+  }
+});
+
+new Chart(document.getElementById('c5_scatter'), {
+  type: 'scatter',
+  data: {
+    datasets: [
+      {label:'Diverse family representation', data:[{x:86,y:34}], backgroundColor:COLORS.red, pointRadius:14},
+      {label:'Local voices in storytelling', data:[{x:83,y:41}], backgroundColor:COLORS.gold, pointRadius:13},
+      {label:'Accessibility-inclusive imagery', data:[{x:78,y:24}], backgroundColor:COLORS.violet, pointRadius:12},
+      {label:'LGBTQ+ welcoming signals', data:[{x:72,y:38}], backgroundColor:COLORS.teal, pointRadius:11},
+      {label:'Solo female traveler content', data:[{x:69,y:31}], backgroundColor:COLORS.blue, pointRadius:11},
+      {label:'Multi-generational trip content', data:[{x:74,y:52}], backgroundColor:COLORS.coral, pointRadius:10},
+      {label:'Budget-traveler representation', data:[{x:81,y:29}], backgroundColor:'#8B9DAF', pointRadius:11},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{
+      x:{title:{display:true,text:'Importance to Traveler →',font:{weight:'600'}},min:55,max:100},
+      y:{title:{display:true,text:'Current DMO Delivery →',font:{weight:'600'}},min:15,max:60}
+    },
+    plugins:{
+      legend:{position:'bottom',labels:{font:{size:10},padding:10}},
+      tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label}: Importance ${ctx.parsed.x}, Delivery ${ctx.parsed.y}`}}
+    }
+  }
+});
+</script>
+</body>
+</html>
